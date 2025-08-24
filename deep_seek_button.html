@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Organic UI Kit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Enhanced Design Tokens */
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-weight-normal: 500;
+            --font-weight-bold: 600;
+            --font-weight-heavy: 700;
+            
+            /* Enhanced Color System */
+            --light-bg: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            --light-surface: rgba(248, 250, 252, 0.95);
+            --light-card: rgba(255, 255, 255, 0.8);
+            --light-shadow: rgba(165, 180, 200, 0.4);
+            --light-highlight: rgba(255, 255, 255, 0.9);
+            --light-text: #2d3748;
+            --light-text-muted: #718096;
+            
+            --dark-bg: linear-gradient(135deg, #1a202c 0%, #0d1117 100%);
+            --dark-surface: rgba(45, 55, 72, 0.95);
+            --dark-card: rgba(26, 32, 44, 0.8);
+            --dark-shadow: rgba(0, 0, 0, 0.6);
+            --dark-highlight: rgba(74, 85, 104, 0.4);
+            --dark-text: #f7fafc;
+            --dark-text-muted: #a0aec0;
+            
+            /* Premium Accent Colors */
+            --teal: #38b2ac;
+            --teal-light: #4fd1c7;
+            --teal-dark: #2c7a7b;
+            --electric-blue: #3182ce;
+            --electric-blue-light: #63b3ed;
+            --coral: #f687b3;
+            --coral-light: #fbb6ce;
+            --lavender: #9f7aea;
+            --lavender-light: #b794f6;
+            --gold: #d69e2e;
+            --emerald: #38a169;
+            
+            /* Enhanced Gradients */
+            --teal-gradient: linear-gradient(135deg, #4fd1c7 0%, #38b2ac 100%);
+            --blue-gradient: linear-gradient(135deg, #63b3ed 0%, #3182ce 100%);
+            --coral-gradient: linear-gradient(135deg, #f687b3 0%, #ed64a6 100%);
+            --lavender-gradient: linear-gradient(135deg, #b794f6 0%, #9f7aea 100%);
+            --gold-gradient: linear-gradient(135deg, #f6e05e 0%, #d69e2e 100%);
+            --emerald-gradient: linear-gradient(135deg, #68d391 0%, #38a169 100%);
+            
+            /* Enhanced Spacing & Sizing */
+            --radius-xs: 6px;
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --radius-pill: 100px;
+            
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            
+            /* Enhanced Shadows */
+            --shadow-sm: 0 2px 8px;
+            --shadow-md: 0 4px 16px;
+            --shadow-lg: 0 8px 32px;
+            --shadow-xl: 0 16px 64px;
+            --shadow-inner: inset 0 2px 4px;
+            --shadow-inner-lg: inset 0 4px 8px;
+            
+            /* Enhanced Transitions */
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --transition-elastic: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            
+            /* Enhanced Typography */
+            --text-xs: 0.75rem;
+            --text-sm: 0.875rem;
+            --text-md: 1rem;
+            --text-lg: 1.125rem;
+            --text-xl: 1.25rem;
+            --text-2xl: 1.5rem;
+            --text-3xl: 2rem;
+            
+            /* Button Sizing System */
+            --btn-xs-padding: 0.5rem 0.75rem;
+            --btn-sm-padding: 0.75rem 1rem;
+            --btn-md-padding: 1rem 1.5rem;
+            --btn-lg-padding: 1.25rem 2rem;
+            --btn-xl-padding: 1.5rem 2.5rem;
+            
+            --btn-xs-height: 2rem;
+            --btn-sm-height: 2.5rem;
+            --btn-md-height: 3rem;
+            --btn-lg-height: 3.5rem;
+            --btn-xl-height: 4rem;
+            
+            /* Z-index Scale */
+            --z-dropdown: 1000;
+            --z-sticky: 1020;
+            --z-fixed: 1030;
+            --z-modal-backdrop: 1040;
+            --z-modal: 1050;
+            --z-popover: 1060;
+            --z-tooltip: 1070;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--light-bg);
+            color: var(--light-text);
+            line-height: 1.6;
+            font-size: var(--text-md);
+            transition: var(--transition-smooth);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body.dark-mode {
+            background: var(--dark-bg);
+            color: var(--dark-text);
+        }
+
+        /* Enhanced Container System */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        /* Enhanced Header */
+        .header {
+            text-align: center;
+            padding: var(--space-2xl) 0 var(--space-xl);
+            position: relative;
+        }
+
+        .title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: var(--font-weight-heavy);
+            margin-bottom: var(--space-md);
+            background: var(--teal-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.25rem);
+            color: var(--light-text-muted);
+            font-weight: var(--font-weight-normal);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        body.dark-mode .subtitle {
+            color: var(--dark-text-muted);
+        }
+
+        /* Enhanced Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: var(--space-lg);
+            right: var(--space-lg);
+            width: 70px;
+            height: 36px;
+            background: var(--light-card);
+            border: none;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 4px;
+            z-index: var(--z-fixed);
+            box-shadow: 
+                6px 6px 12px var(--light-shadow),
+                -6px -6px 12px var(--light-highlight),
+                var(--shadow-inner) rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: var(--transition-smooth);
+        }
+
+        .theme-toggle::before {
+            content: '☀️';
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: var(--transition-elastic);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        body.dark-mode .theme-toggle {
+            background: var(--dark-card);
+            box-shadow: 
+                6px 6px 12px var(--dark-shadow),
+                -6px -6px 12px var(--dark-highlight),
+                var(--shadow-inner) rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-mode .theme-toggle::before {
+            content: '🌙';
+            transform: translateX(34px);
+            background: var(--blue-gradient);
+        }
+
+        /* Enhanced Section Styling */
+        .section {
+            margin-bottom: var(--space-2xl);
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 3vw, 2.25rem);
+            font-weight: var(--font-weight-bold);
+            text-align: center;
+            margin-bottom: var(--space-xl);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--teal-gradient);
+            border-radius: var(--radius-sm);
+        }
+
+        /* Enhanced Grid System */
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: var(--space-xl);
+            margin-bottom: var(--space-xl);
+        }
+
+        .button-demo {
+            background: var(--light-card);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-lg);
+            box-shadow: 
+                8px 8px 16px var(--light-shadow),
+                -8px -8px 16px var(--light-highlight),
+                var(--shadow-inner) rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark-mode .button-demo {
+            background: var(--dark-card);
+            box-shadow: 
+                8px 8px 16px var(--dark-shadow),
+                -8px -8px 16px var(--dark-highlight),
+                var(--shadow-inner) rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .button-demo:hover {
+            transform: translateY(-4px);
+            box-shadow: 
+                12px 12px 24px var(--light-shadow),
+                -12px -12px 24px var(--light-highlight),
+                var(--shadow-inner) rgba(255, 255, 255, 0.5);
+        }
+
+        body.dark-mode .button-demo:hover {
+            box-shadow: 
+                12px 12px 24px var(--dark-shadow),
+                -12px -12px 24px var(--dark-highlight),
+                var(--shadow-inner) rgba(0, 0, 0, 0.4);
+        }
+
+        .button-label {
+            font-weight: var(--font-weight-bold);
+            color: var(--light-text-muted);
+            font-size: var(--text-sm);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        body.dark-mode .button-label {
+            color: var(--dark-text-muted);
+        }
+
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Enhanced Base Button Styles */
+        .btn {
+            border: none;
+            outline: none;
+            cursor: pointer;
+            font-family: var(--font-family);
+            font-weight: var(--font-weight-bold);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+            text-align: center;
+            line-height: 1;
+            min-height: 44px;
+            white-space: nowrap;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid var(--electric-blue);
+            outline-offset: 2px;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Enhanced Button Sizes */
+        .btn-xs {
+            padding: var(--btn-xs-padding);
+            font-size: var(--text-xs);
+            min-height: var(--btn-xs-height);
+            border-radius: var(--radius-sm);
+        }
+
+        .btn-sm {
+            padding: var(--btn-sm-padding);
+            font-size: var(--text-sm);
+            min-height: var(--btn-sm-height);
+            border-radius: var(--radius-md);
+        }
+
+        .btn-md {
+            padding: var(--btn-md-padding);
+            font-size: var(--text-md);
+            min-height: var(--btn-md-height);
+            border-radius: var(--radius-md);
+        }
+
+        .btn-lg {
+            padding: var(--btn-lg-padding);
+            font-size: var(--text-lg);
+            min-height: var(--btn-lg-height);
+            border-radius: var(--radius-lg);
+        }
+
+        .btn-xl {
+            padding: var(--btn-xl-padding);
+            font-size: var(--text-xl);
+            min-height: var(--btn-xl-height);
+            border-radius: var(--radius-lg);
+        }
+
+        /* Enhanced Button Variants */
+        .btn-primary {
+            background: var(--teal-gradient);
+            color: white;
+            box-shadow: 
+                6px 6px 12px rgba(56, 178, 172, 0.3),
+                -6px -6px 12px rgba(79, 209, 199, 0.2),
+                0 0 16px rgba(56, 178, 172, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                8px 8px 16px rgba(56, 178, 172, 0.4),
+                -8px -8px 16px rgba(79, 209, 199, 0.3),
+                0 0 24px rgba(56, 178, 172, 0.5);
+        }
+
+        .btn-primary:active, .btn-primary.active {
+            transform: scale(0.98) translateY(0);
+            box-shadow: 
+                var(--shadow-inner-lg) rgba(21, 117, 112, 0.4),
+                0 0 16px rgba(56, 178, 172, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--light-card);
+            color: var(--light-text);
+            box-shadow: 
+                6px 6px 12px var(--light-shadow),
+                -6px -6px 12px var(--light-highlight),
+                var(--shadow-inner) rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        body.dark-mode .btn-secondary {
+            background: var(--dark-card);
+            color: var(--dark-text);
+            box-shadow: 
+                6px 6px 12px var(--dark-shadow),
+                -6px -6px 12px var(--dark-highlight),
+                var(--shadow-inner) rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                8px 8px 16px var(--light-shadow),
+                -8px -8px 16px var(--light-highlight),
+                var(--shadow-inner) rgba(255, 255, 255, 0.5);
+        }
+
+        body.dark-mode .btn-secondary:hover {
+            box-shadow: 
+                8px 8px 16px var(--dark-shadow),
+                -8px -8px 16px var(--dark-highlight),
+                var(--shadow-inner) rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-secondary:active, .btn-secondary.active {
+            transform: scale(0.98) translateY(0);
+            box-shadow: 
+                var(--shadow-inner-lg) var(--light-shadow),
+                var(--shadow-inner) rgba(255, 255, 255, 0.3);
+        }
+
+        body.dark-mode .btn-secondary:active, 
+        body.dark-mode .btn-secondary.active {
+            box-shadow: 
+                var(--shadow-inner-lg) var(--dark-shadow),
+                var(--shadow-inner) rgba(0, 0, 0, 0.2);
+        }
+
+        /* Accent Color Variants */
+        .btn-electric {
+            background: var(--blue-gradient);
+            color: white;
+            box-shadow: 
+                6px 6px 12px rgba(49, 130, 206, 0.3),
+                -6px -6px 12px rgba(99, 179, 237, 0.2),
+                0 0 16px rgba(49, 130, 206, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-coral {
+            background: var(--coral-gradient);
+            color: white;
+            box-shadow: 
+                6px 6px 12px rgba(246, 135, 179, 0.3),
+                -6px -6px 12px rgba(251, 182, 206, 0.2),
+                0 0 16px rgba(246, 135, 179, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-lavender {
+            background: var(--lavender-gradient);
+            color: white;
+            box-shadow: 
+                6px 6px 12px rgba(183, 148, 246, 0.3),
+                -6px -6px 12px rgba(196, 181, 253, 0.2),
+                0 0 16px rgba(183, 148, 246, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-emerald {
+            background: var(--emerald-gradient);
+            color: white;
+            box-shadow: 
+                6px 6px 12px rgba(56, 161, 105, 0.3),
+                -6px -6px 12px rgba(104, 211, 145, 0.2),
+                0 0 16px rgba(56, 161, 105, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Outline Variants */
+        .btn-outline {
+            background: transparent;
+            color: var(--teal);
+            border: 2px solid var(--teal);
+            box-shadow: 0 4px 8px rgba(56, 178, 172, 0.1);
+        }
+
+        .btn-outline:hover {
+            background: rgba(56, 178, 172, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(56, 178, 172, 0.2);
+        }
+
+        .btn-outline:active, .btn-outline.active {
+            background: rgba(56, 178, 172, 0.2);
+            transform: scale(0.98) translateY(0);
+            box-shadow: var(--shadow-inner) rgba(56, 178, 172, 0.3);
+        }
+
+        /* Ghost Variants */
+        .btn-ghost {
+            background: transparent;
+            color: var(--teal);
+            border: 1px solid transparent;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(56, 178, 172, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .btn-ghost:active, .btn-ghost.active {
+            background: rgba(56, 178, 172, 0.2);
+            transform: scale(0.98);
+        }
+
+        /* Button States */
+        .btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+            transform: none !important;
+            box-shadow: none !important;
+            filter: grayscale(0.3);
+            pointer-events: none;
+        }
+
+        /* Loading States */
+        .btn-loading {
+            pointer-events: none;
+            position: relative;
+            color: transparent !important;
+        }
+
+        .btn-loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .btn-loading-wave {
+            pointer-events: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-loading-wave::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: wave 1.5s linear infinite;
+        }
+
+        .btn-loading-pulse {
+            pointer-events: none;
+            animation: pulse 1.5s ease-in-out infinite both;
+        }
+
+        /* Special Effects */
+        .btn-sliding {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-sliding::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.7s ease;
+            z-index: 0;
+        }
+
+        .btn-sliding:hover::before {
+            left: 100%;
+        }
+
+        .btn-sliding > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-bouncy {
+            transition: var(--transition-bounce);
+        }
+
+        .btn-bouncy:hover {
+            transform: scale(1.05) translateY(-4px) rotate(-1deg);
+        }
+
+        .btn-bouncy:active {
+            transform: scale(0.95) translateY(1px) rotate(0deg);
+        }
+
+        /* Shape Variants */
+        .btn-pill {
+            border-radius: var(--radius-pill);
+        }
+
+        .btn-square {
+            border-radius: var(--radius-xs);
+        }
+
+        .btn-icon {
+            border-radius: 50%;
+            padding: 0;
+            aspect-ratio: 1/1;
+            min-width: 44px;
+            min-height: 44px;
+        }
+
+        /* Animations */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50%); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        /* Size Demo Layout */
+        .size-demo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: var(--space-lg);
+            flex-wrap: wrap;
+        }
+
+        /* Icon Styling */
+        .icon {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .btn-sm .icon {
+            width: 14px;
+            height: 14px;
+        }
+
+        .btn-lg .icon, .btn-xl .icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Specification Panel - Enhanced */
+        .spec-panel {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            height: 100vh;
+            background: var(--light-card);
+            box-shadow: -8px 0 32px rgba(0, 0, 0, 0.15);
+            padding: var(--space-xl);
+            overflow-y: auto;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: var(--z-modal);
+            backdrop-filter: blur(20px);
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        body.dark-mode .spec-panel {
+            background: var(--dark-card);
+            box-shadow: -8px 0 32px rgba(0, 0, 0, 0.4);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .spec-panel.open {
+            right: 0;
+        }
+
+        .spec-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 2px solid var(--teal);
+        }
+
+        .spec-title {
+            font-size: var(--text-xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--teal);
+            margin: 0;
+        }
+
+        .spec-content {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .spec-group {
+            margin-bottom: var(--space-xl);
+        }
+
+        .spec-group-title {
+            font-size: var(--text-lg);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-md);
+            color: var(--light-text);
+            padding-bottom: var(--space-xs);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode .spec-group-title {
+            color: var(--dark-text);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .spec-item {
+            margin-bottom: var(--space-md);
+            padding: var(--space-md);
+            background: rgba(0, 0, 0, 0.03);
+            border-radius: var(--radius-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        body.dark-mode .spec-item {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .spec-label {
+            font-weight: var(--font-weight-bold);
+            font-size: var(--text-sm);
+            color: var(--light-text-muted);
+            flex: 1;
+        }
+
+        body.dark-mode .spec-label {
+            color: var(--dark-text-muted);
+        }
+
+        .spec-value {
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+            font-size: var(--text-sm);
+            color: var(--light-text);
+            flex: 2;
+            text-align: right;
+            word-break: break-word;
+        }
+
+        body.dark-mode .spec-value {
+            color: var(--dark-text);
+        }
+
+        .color-swatch {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            margin-right: var(--space-xs);
+            vertical-align: middle;
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+        }
+
+        .close-panel {
+            background: none;
+            border: none;
+            font-size: var(--text-xl);
+            cursor: pointer;
+            color: var(--light-text-muted);
+            padding: var(--space-xs);
+            border-radius: 50%;
+            transition: var(--transition-smooth);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.dark-mode .close-panel {
+            color: var(--dark-text-muted);
+        }
+
+        .close-panel:hover {
+            background: rgba(0, 0, 0, 0.1);
+            color: var(--light-text);
+        }
+
+        body.dark-mode .close-panel:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--dark-text);
+        }
+
+        /* Visual Preview in Spec Panel */
+        .spec-preview {
+            margin: var(--space-lg) 0;
+            padding: var(--space-lg);
+            background: var(--light-surface);
+            border-radius: var(--radius-md);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100px;
+        }
+
+        body.dark-mode .spec-preview {
+            background: var(--dark-surface);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 var(--space-md);
+            }
+            
+            .button-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-lg);
+            }
+            
+            .button-row {
+                flex-direction: column;
+                align-items: stretch;
+                gap: var(--space-md);
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                margin: 0 auto;
+            }
+            
+            .size-demo {
+                flex-direction: column;
+                align-items: stretch;
+                gap: var(--space-md);
+            }
+            
+            .size-demo .btn {
+                max-width: none;
+            }
+            
+            .spec-panel {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .theme-toggle {
+                top: var(--space-md);
+                right: var(--space-md);
+                width: 60px;
+                height: 32px;
+            }
+            
+            .theme-toggle::before {
+                width: 24px;
+                height: 24px;
+                font-size: 12px;
+            }
+            
+            body.dark-mode .theme-toggle::before {
+                transform: translateX(28px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: var(--space-xl) 0;
+            }
+            
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .button-demo {
+                padding: var(--space-lg);
+            }
+            
+            .spec-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--space-xs);
+            }
+            
+            .spec-value {
+                text-align: left;
+                width: 100%;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .theme-toggle,
+            .spec-panel {
+                display: none;
+            }
+            
+            .button-demo {
+                break-inside: avoid;
+            }
+        }
+
+        /* High Contrast Mode Support */
+        @media (prefers-contrast: high) {
+            .btn {
+                border: 2px solid;
+            }
+            
+            .btn-primary {
+                border-color: var(--teal-dark);
+            }
+            
+            .btn-secondary {
+                border-color: var(--light-text);
+            }
+        }
+
+        /* Reduced Motion Support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .btn-bouncy,
+            .btn-loading-pulse {
+                animation: none;
+                transition: none;
+            }
+            
+            .btn:hover {
+                transform: none;
+            }
+        }
+
+        /* Focus Styles for Better Accessibility */
+        .btn:focus-visible {
+            outline: 3px solid var(--electric-blue);
+            outline-offset: 3px;
+            box-shadow: 0 0 0 6px rgba(49, 130, 206, 0.2);
+        }
+
+        /* Custom Scrollbar */
+        .spec-panel::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .spec-panel::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+        }
+
+        .spec-panel::-webkit-scrollbar-thumb {
+            background: var(--teal);
+            border-radius: 4px;
+        }
+
+        .spec-panel::-webkit-scrollbar-thumb:hover {
+            background: var(--teal-dark);
+        }
+
+        /* Overlay for when panel is open */
+        .panel-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: var(--z-modal-backdrop);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .panel-overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+    <div class="panel-overlay" id="panelOverlay"></div>
+    
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"></button>
+    
+    <div class="spec-panel" id="specPanel" role="dialog" aria-labelledby="specTitle" aria-hidden="true">
+        <div class="spec-header">
+            <h3 class="spec-title" id="specTitle">Design Specifications</h3>
+            <button class="close-panel" id="closePanel" aria-label="Close specification panel">✕</button>
+        </div>
+        <div class="spec-content" id="specContent">
+            <!-- Content will be populated by JavaScript -->
+        </div>
+    </div>
+    
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Organic UI Kit</h1>
+            <p class="subtitle">A comprehensive collection of beautifully designed components with detailed specifications. Click any component to view its design details.</p>
+        </header>
+        
+        <!-- Button Variants Section -->
+        <section class="section">
+            <h2 class="section-title">Button Variants</h2>
+            
+            <div class="button-grid">
+                <!-- Primary Buttons -->
+                <div class="button-demo" data-component="Primary Button">
+                    <span class="button-label">Primary Variants</span>
+                    <div class="button-row">
+                        <button class="btn btn-primary btn-md">Primary</button>
+                        <button class="btn btn-primary btn-md btn-loading">Loading</button>
+                        <button class="btn btn-primary btn-md" disabled>Disabled</button>
+                    </div>
+                </div>
+                
+                <!-- Secondary Buttons -->
+                <div class="button-demo" data-component="Secondary Button">
+                    <span class="button-label">Secondary Variants</span>
+                    <div class="button-row">
+                        <button class="btn btn-secondary btn-md">Secondary</button>
+                        <button class="btn btn-secondary btn-md btn-loading-wave">Loading</button>
+                        <button class="btn btn-secondary btn-md" disabled>Disabled</button>
+                    </div>
+                </div>
+                
+                <!-- Accent Buttons -->
+                <div class="button-demo" data-component="Accent Buttons">
+                    <span class="button-label">Accent Colors</span>
+                    <div class="button-row">
+                        <button class="btn btn-electric btn-sm">Electric</button>
+                        <button class="btn btn-coral btn-sm">Coral</button>
+                        <button class="btn btn-lavender btn-sm">Lavender</button>
+                        <button class="btn btn-emerald btn-sm">Emerald</button>
+                    </div>
+                </div>
+                
+                <!-- Outline Buttons -->
+                <div class="button-demo" data-component="Outline Button">
+                    <span class="button-label">Outline Variants</span>
+                    <div class="button-row">
+                        <button class="btn btn-outline btn-md">Outline</button>
+                        <button class="btn btn-outline btn-md btn-loading-pulse">Loading</button>
+                        <button class="btn btn-outline btn-md" disabled>Disabled</button>
+                    </div>
+                </div>
+                
+                <!-- Ghost Buttons -->
+                <div class="button-demo" data-component="Ghost Button">
+                    <span class="button-label">Ghost Variants</span>
+                    <div class="button-row">
+                        <button class="btn btn-ghost btn-md">Ghost</button>
+                        <button class="btn btn-ghost btn-md btn-sliding">Sliding</button>
+                        <button class="btn btn-ghost btn-md" disabled>Disabled</button>
+                    </div>
+                </div>
+                
+                <!-- Special Effect Buttons -->
+                <div class="button-demo" data-component="Special Effect Buttons">
+                    <span class="button-label">Special Effects</span>
+                    <div class="button-row">
+                        <button class="btn btn-primary btn-md btn-sliding">Sliding Effect</button>
+                        <button class="btn btn-electric btn-md btn-bouncy">Bouncy</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Button Sizes Section -->
+        <section class="section">
+            <h2 class="section-title">Button Sizes</h2>
+            
+            <div class="button-demo" data-component="Button Sizes">
+                <span class="button-label">All Size Variants</span>
+                <div class="size-demo">
+                    <button class="btn btn-primary btn-xs">Extra Small</button>
+                    <button class="btn btn-primary btn-sm">Small</button>
+                    <button class="btn btn-primary btn-md">Medium</button>
+                    <button class="btn btn-primary btn-lg">Large</button>
+                    <button class="btn btn-primary btn-xl">Extra Large</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Button Shapes Section -->
+        <section class="section">
+            <h2 class="section-title">Button Shapes</h2>
+            
+            <div class="button-grid">
+                <!-- Shape Variants -->
+                <div class="button-demo" data-component="Button Shapes">
+                    <span class="button-label">Shape Variants</span>
+                    <div class="button-row">
+                        <button class="btn btn-primary btn-md">Default</button>
+                        <button class="btn btn-primary btn-md btn-pill">Pill</button>
+                        <button class="btn btn-primary btn-md btn-square">Square</button>
+                    </div>
+                </div>
+                
+                <!-- Icon Buttons -->
+                <div class="button-demo" data-component="Icon Buttons">
+                    <span class="button-label">Icon Buttons</span>
+                    <div class="button-row">
+                        <button class="btn btn-primary btn-icon">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                        <button class="btn btn-secondary btn-icon">
+                            <i class="fas fa-star"></i>
+                        </button>
+                        <button class="btn btn-electric btn-icon">
+                            <i class="fas fa-bell"></i>
+                        </button>
+                        <button class="btn btn-coral btn-icon">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Button with Icons -->
+                <div class="button-demo" data-component="Buttons with Icons">
+                    <span class="button-label">Buttons with Icons</span>
+                    <div class="button-row">
+                        <button class="btn btn-primary btn-md">
+                            <i class="fas fa-download"></i>
+                            Download
+                        </button>
+                        <button class="btn btn-secondary btn-md">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        // Check for saved theme preference or respect OS preference
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+            body.classList.add('dark-mode');
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', body.classList.contains('dark-mode') ? 'dark' : 'light');
+        });
+        
+        // Specification panel functionality
+        const specPanel = document.getElementById('specPanel');
+        const panelOverlay = document.getElementById('panelOverlay');
+        const closePanel = document.getElementById('closePanel');
+        const specContent = document.getElementById('specContent');
+        const specTitle = document.getElementById('specTitle');
+        
+        // Component specifications data
+        const componentSpecs = {
+            "Primary Button": {
+                description: "Primary action buttons with gradient background and subtle shadows.",
+                preview: '<button class="btn btn-primary btn-md">Primary Button</button>',
+                specs: [
+                    { label: "Background", value: "var(--teal-gradient)" },
+                    { label: "Text Color", value: "White" },
+                    { label: "Border", value: "1px solid rgba(255, 255, 255, 0.3)" },
+                    { label: "Box Shadow", value: "6px 6px 12px rgba(56, 178, 172, 0.3), -6px -6px 12px rgba(79, 209, 199, 0.2), 0 0 16px rgba(56, 178, 172, 0.4)" },
+                    { label: "Hover Effect", value: "Translate Y(-2px) with enhanced shadow" },
+                    { label: "Active State", value: "Scale(0.98) with inner shadow" },
+                    { label: "Border Radius", value: "var(--radius-md)" },
+                    { label: "Font Weight", value: "var(--font-weight-bold)" }
+                ]
+            },
+            "Secondary Button": {
+                description: "Secondary action buttons with neumorphic design that adapts to light/dark mode.",
+                preview: '<button class="btn btn-secondary btn-md">Secondary Button</button>',
+                specs: [
+                    { label: "Background", value: "var(--light-card) / var(--dark-card)" },
+                    { label: "Text Color", value: "var(--light-text) / var(--dark-text)" },
+                    { label: "Border", value: "1px solid rgba(255, 255, 255, 0.3) / rgba(255, 255, 255, 0.1)" },
+                    { label: "Box Shadow", value: "Light/Dark mode adaptive shadows" },
+                    { label: "Hover Effect", value: "Translate Y(-2px) with enhanced shadow" },
+                    { label: "Border Radius", value: "var(--radius-md)" },
+                    { label: "Adaptive Design", value: "Changes based on light/dark theme" }
+                ]
+            },
+            "Accent Buttons": {
+                description: "Buttons with various accent color gradients for different contexts and actions.",
+                preview: '<div style="display: flex; gap: 10px;"><button class="btn btn-electric btn-sm">Electric</button><button class="btn btn-coral btn-sm">Coral</button><button class="btn btn-lavender btn-sm">Lavender</button><button class="btn btn-emerald btn-sm">Emerald</button></div>',
+                specs: [
+                    { label: "Electric Blue", value: "var(--blue-gradient)" },
+                    { label: "Coral Pink", value: "var(--coral-gradient)" },
+                    { label: "Lavender Purple", value: "var(--lavender-gradient)" },
+                    { label: "Emerald Green", value: "var(--emerald-gradient)" },
+                    { label: "Usage", value: "Use for different action types or priority levels" },
+                    { label: "Consistency", value: "All follow the same sizing and shadow principles" }
+                ]
+            },
+            "Outline Button": {
+                description: "Outline buttons for less prominent actions or secondary options.",
+                preview: '<button class="btn btn-outline btn-md">Outline Button</button>',
+                specs: [
+                    { label: "Background", value: "Transparent" },
+                    { label: "Text Color", value: "var(--teal)" },
+                    { label: "Border", value: "2px solid var(--teal)" },
+                    { label: "Box Shadow", value: "0 4px 8px rgba(56, 178, 172, 0.1)" },
+                    { label: "Hover Effect", value: "Background rgba(56, 178, 172, 0.1)" },
+                    { label: "Active State", value: "Background rgba(56, 178, 172, 0.2)" },
+                    { label: "Usage", value: "Secondary actions, alternative options" }
+                ]
+            },
+            "Ghost Button": {
+                description: "Minimal ghost buttons for subtle actions or tertiary options.",
+                preview: '<button class="btn btn-ghost btn-md">Ghost Button</button>',
+                specs: [
+                    { label: "Background", value: "Transparent" },
+                    { label: "Text Color", value: "var(--teal)" },
+                    { label: "Border", value: "1px solid transparent" },
+                    { label: "Hover Effect", value: "Background rgba(56, 178, 172, 0.1)" },
+                    { label: "Active State", value: "Background rgba(56, 178, 172, 0.2)" },
+                    { label: "Usage", value: "Tertiary actions, minimal interface elements" }
+                ]
+            },
+            "Special Effect Buttons": {
+                description: "Buttons with special interactive effects for enhanced user experience.",
+                preview: '<div style="display: flex; gap: 10px;"><button class="btn btn-primary btn-md btn-sliding">Sliding Effect</button><button class="btn btn-electric btn-md btn-bouncy">Bouncy</button></div>',
+                specs: [
+                    { label: "Sliding Effect", value: "CSS pseudo-element with gradient animation" },
+                    { label: "Bouncy Effect", value: "Custom cubic-bezier transition with rotation" },
+                    { label: "Transition", value: "var(--transition-bounce)" },
+                    { label: "Hover Transform", value: "scale(1.05) translateY(-4px) rotate(-1deg)" },
+                    { label: "Active Transform", value: "scale(0.95) translateY(1px) rotate(0deg)" },
+                    { label: "Usage", value: "For important actions that need extra attention" }
+                ]
+            },
+            "Button Sizes": {
+                description: "Consistent sizing system for buttons across the application.",
+                preview: '<div style="display: flex; flex-direction: column; gap: 10px; align-items: center;"><button class="btn btn-primary btn-xs">Extra Small</button><button class="btn btn-primary btn-sm">Small</button><button class="btn btn-primary btn-md">Medium</button><button class="btn btn-primary btn-lg">Large</button><button class="btn btn-primary btn-xl">Extra Large</button></div>',
+                specs: [
+                    { label: "XS Height", value: "var(--btn-xs-height)" },
+                    { label: "SM Height", value: "var(--btn-sm-height)" },
+                    { label: "MD Height", value: "var(--btn-md-height)" },
+                    { label: "LG Height", value: "var(--btn-lg-height)" },
+                    { label: "XL Height", value: "var(--btn-xl-height)" },
+                    { label: "XS Padding", value: "var(--btn-xs-padding)" },
+                    { label: "SM Padding", value: "var(--btn-sm-padding)" },
+                    { label: "MD Padding", value: "var(--btn-md-padding)" },
+                    { label: "LG Padding", value: "var(--btn-lg-padding)" },
+                    { label: "XL Padding", value: "var(--btn-xl-padding)" },
+                    { label: "Minimum Height", value: "44px (Accessibility requirement)" }
+                ]
+            },
+            "Button Shapes": {
+                description: "Different button shapes for various design contexts.",
+                preview: '<div style="display: flex; gap: 10px;"><button class="btn btn-primary btn-md">Default</button><button class="btn btn-primary btn-md btn-pill">Pill</button><button class="btn btn-primary btn-md btn-square">Square</button></div>',
+                specs: [
+                    { label: "Default Radius", value: "var(--radius-md)" },
+                    { label: "Pill Radius", value: "var(--radius-pill)" },
+                    { label: "Square Radius", value: "var(--radius-xs)" },
+                    { label: "Usage Context", value: "Pill for tags, Square for minimalist designs" }
+                ]
+            },
+            "Icon Buttons": {
+                description: "Circular icon-only buttons for compact actions.",
+                preview: '<div style="display: flex; gap: 10px;"><button class="btn btn-primary btn-icon"><i class="fas fa-heart"></i></button><button class="btn btn-secondary btn-icon"><i class="fas fa-star"></i></button><button class="btn btn-electric btn-icon"><i class="fas fa-bell"></i></button><button class="btn btn-coral btn-icon"><i class="fas fa-bookmark"></i></button></div>',
+                specs: [
+                    { label: "Shape", value: "Circle (border-radius: 50%)" },
+                    { label: "Aspect Ratio", value: "1:1" },
+                    { label: "Minimum Size", value: "44px × 44px" },
+                    { label: "Padding", value: "0" },
+                    { label: "Icon Size", value: "18px × 18px" },
+                    { label: "Accessibility", value: "Must have aria-labels for screen readers" }
+                ]
+            },
+            "Buttons with Icons": {
+                description: "Buttons that combine icons with text for clearer action communication.",
+                preview: '<div style="display: flex; flex-direction: column; gap: 10px; align-items: center;"><button class="btn btn-primary btn-md"><i class="fas fa-download"></i> Download</button><button class="btn btn-secondary btn-md"><i class="fas fa-shopping-cart"></i> Add to Cart</button></div>',
+                specs: [
+                    { label: "Icon Placement", value: "Left side of text" },
+                    { label: "Icon Size", value: "18px × 18px" },
+                    { label: "Spacing", value: "var(--space-sm) gap between icon and text" },
+                    { label: "Alignment", value: "Flexbox center alignment" },
+                    { label: "Usage", value: "When icon reinforces the action text" }
+                ]
+            }
+        };
+        
+        // Open panel with component specifications
+        function openSpecPanel(componentName) {
+            const spec = componentSpecs[componentName];
+            if (!spec) return;
+            
+            // Update panel title
+            specTitle.textContent = componentName;
+            
+            // Build specification content
+            let contentHTML = `
+                <div class="spec-group">
+                    <h4 class="spec-group-title">Description</h4>
+                    <p>${spec.description}</p>
+                </div>
+                
+                <div class="spec-group">
+                    <h4 class="spec-group-title">Preview</h4>
+                    <div class="spec-preview">${spec.preview}</div>
+                </div>
+                
+                <div class="spec-group">
+                    <h4 class="spec-group-title">Specifications</h4>
+            `;
+            
+            spec.specs.forEach(item => {
+                contentHTML += `
+                    <div class="spec-item">
+                        <span class="spec-label">${item.label}</span>
+                        <span class="spec-value">${item.value}</span>
+                    </div>
+                `;
+            });
+            
+            contentHTML += `</div>`;
+            specContent.innerHTML = contentHTML;
+            
+            // Show panel and overlay
+            specPanel.classList.add('open');
+            panelOverlay.classList.add('visible');
+            specPanel.setAttribute('aria-hidden', 'false');
+        }
+        
+        // Close specification panel
+        function closeSpecPanel() {
+            specPanel.classList.remove('open');
+            panelOverlay.classList.remove('visible');
+            specPanel.setAttribute('aria-hidden', 'true');
+        }
+        
+        // Add click event to all button demos
+        document.querySelectorAll('.button-demo').forEach(demo => {
+            demo.addEventListener('click', (e) => {
+                // Don't trigger if clicking directly on a button
+                if (e.target.classList.contains('btn')) return;
+                
+                const componentName = demo.getAttribute('data-component');
+                openSpecPanel(componentName);
+            });
+        });
+        
+        // Close panel events
+        closePanel.addEventListener('click', closeSpecPanel);
+        panelOverlay.addEventListener('click', closeSpecPanel);
+        
+        // Close panel with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && specPanel.classList.contains('open')) {
+                closeSpecPanel();
+            }
+        });
+    </script>
+</body>
+</html>

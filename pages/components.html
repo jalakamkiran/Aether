@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Components - Aether UI Kit</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <h1 class="logo"><a href="../index.html">Aether</a></h1>
+        </div>
+    </header>
+
+    <nav class="nav-drawer" id="navDrawer">
+        <div class="nav-header">
+            <h2>Aether Navigation</h2>
+            <button class="close-btn" id="closeNav">&times;</button>
+        </div>
+        <ul class="nav-items">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="introduction.html">Introduction</a></li>
+            <li><a href="components.html" class="active">Components</a></li>
+            <li><a href="about.html">About Aether</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <h1>Aether UI Components</h1>
+            <p>Comprehensive collection of organic, neumorphic UI components</p>
+
+            <div class="components-grid">
+                <div class="component-card" onclick="window.location.href='components/buttons.html'">
+                    <div class="component-preview">
+                        <button class="preview-button primary">Primary</button>
+                        <button class="preview-button secondary">Secondary</button>
+                        <button class="preview-button outline">Outline</button>
+                    </div>
+                    <div class="component-info">
+                        <h3>Buttons</h3>
+                        <p>Primary, secondary, outline, ghost, and accent button variants with multiple states</p>
+                        <span class="component-count">25+ variants</span>
+                    </div>
+                </div>
+
+                <div class="component-card coming-soon">
+                    <div class="component-preview">
+                        <div class="preview-input"></div>
+                        <div class="preview-input small"></div>
+                    </div>
+                    <div class="component-info">
+                        <h3>Inputs</h3>
+                        <p>Text fields, textareas, and form controls</p>
+                        <span class="component-count">Coming Soon</span>
+                    </div>
+                </div>
+
+                <div class="component-card coming-soon">
+                    <div class="component-preview">
+                        <div class="preview-card"></div>
+                    </div>
+                    <div class="component-info">
+                        <h3>Cards</h3>
+                        <p>Content containers with shadows and borders</p>
+                        <span class="component-count">Coming Soon</span>
+                    </div>
+                </div>
+
+                <div class="component-card coming-soon">
+                    <div class="component-preview">
+                        <div class="preview-modal"></div>
+                    </div>
+                    <div class="component-info">
+                        <h3>Modals</h3>
+                        <p>Dialog boxes and overlays</p>
+                        <span class="component-count">Coming Soon</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

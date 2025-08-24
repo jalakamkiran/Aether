@@ -1,0 +1,576 @@
+/* Aether Button System */
+.btn-aether {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    margin: 0.25rem;
+    border: none;
+    border-radius: 25px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+    user-select: none;
+}
+
+/* Primary Button */
+.btn-aether.primary {
+    background: linear-gradient(135deg, #4ecdc4, #44a08d);
+    color: white;
+    box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+}
+
+.btn-aether.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+}
+
+.btn-aether.primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(78, 205, 196, 0.3);
+}
+
+/* Secondary Button */
+.btn-aether.secondary {
+    background: #ffffff;
+    color: #333;
+    border: 1px solid #e1e5e9;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-aether.secondary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Accent Colors */
+.btn-aether.electric {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.btn-aether.coral {
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+    color: white;
+    box-shadow: 0 4px 15px rgba(245, 87, 108, 0.3);
+}
+
+.btn-aether.lavender {
+    background: linear-gradient(135deg, #a8edea, #fed6e3);
+    color: #333;
+    box-shadow: 0 4px 15px rgba(168, 237, 234, 0.3);
+}
+
+.btn-aether.emerald {
+    background: linear-gradient(135deg, #d299c2, #fef9d7);
+    color: #333;
+    box-shadow: 0 4px 15px rgba(210, 153, 194, 0.3);
+}
+
+/* Outline Button */
+.btn-aether.outline {
+    background: transparent;
+    color: #4ecdc4;
+    border: 2px solid #4ecdc4;
+    box-shadow: none;
+}
+
+.btn-aether.outline:hover {
+    background: #4ecdc4;
+    color: white;
+}
+
+/* Ghost Button */
+.btn-aether.ghost {
+    background: transparent;
+    color: #4ecdc4;
+    box-shadow: none;
+}
+
+.btn-aether.ghost:hover {
+    background: rgba(78, 205, 196, 0.1);
+}
+
+/* Sizes */
+.btn-aether.xs {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+
+.btn-aether.sm {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.9375rem;
+}
+
+.btn-aether.md {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+}
+
+.btn-aether.lg {
+    padding: 1rem 2rem;
+    font-size: 1.125rem;
+}
+
+.btn-aether.xl {
+    padding: 1.25rem 2.5rem;
+    font-size: 1.25rem;
+}
+
+/* Shapes */
+.btn-aether.pill {
+    border-radius: 50px;
+}
+
+.btn-aether.square {
+    border-radius: 8px;
+}
+
+/* States */
+.btn-aether:disabled,
+.btn-aether.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.btn-aether.loading {
+    pointer-events: none;
+}
+
+/* Spinner */
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Component showcase styles */
+.button-showcase {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin: 1rem 0;
+}
+
+.buttons-demo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.size-demo {
+    align-items: center;
+}
+
+.code-example {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.code-example h4 {
+    margin-bottom: 0.5rem;
+    color: #4ecdc4;
+}
+
+.code-example pre {
+    background: #2d3748;
+    color: #e2e8f0;
+    padding: 1rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-size: 0.875rem;
+}
+
+.usage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.usage-card {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 10px;
+    border-left: 4px solid #4ecdc4;
+}
+
+.usage-card h4 {
+    color: #4ecdc4;
+    margin-bottom: 1rem;
+}
+
+/* Design System Sidebar */
+.design-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100vh;
+    background: white;
+    box-shadow: -4px 0 15px rgba(0, 0, 0, 0.1);
+    z-index: 1002;
+    transition: right 0.3s ease;
+    overflow-y: auto;
+}
+
+.design-sidebar.open {
+    right: 0;
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid #e1e5e9;
+    background: #f8f9fa;
+}
+
+.sidebar-header h3 {
+    margin: 0;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.close-sidebar {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #666;
+    padding: 0.25rem;
+    border-radius: 4px;
+}
+
+.close-sidebar:hover {
+    background: #e9ecef;
+}
+
+.sidebar-content {
+    padding: 1.5rem;
+}
+
+.spec-loading {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.spec-loading .spinner {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 1rem;
+}
+
+/* Design Token Styles */
+.token-section {
+    margin-bottom: 2rem;
+}
+
+.token-section h4 {
+    color: #4ecdc4;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.token-grid {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.token-item {
+    background: #f8f9fa;
+    padding: 0.75rem;
+    border-radius: 6px;
+    border-left: 3px solid #4ecdc4;
+}
+
+.token-label {
+    font-weight: 600;
+    color: #333;
+    font-size: 0.875rem;
+    margin-bottom: 0.25rem;
+}
+
+.token-value {
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-size: 0.8rem;
+    color: #666;
+    background: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 3px;
+    margin-top: 0.25rem;
+}
+
+.color-preview {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-right: 0.5rem;
+    border: 1px solid #ddd;
+    vertical-align: middle;
+}
+
+.gradient-preview {
+    width: 100%;
+    height: 20px;
+    border-radius: 3px;
+    margin-top: 0.25rem;
+    border: 1px solid #ddd;
+}
+
+.typography-preview {
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    background: white;
+    border-radius: 3px;
+}
+
+/* Full Width Buttons for Mobile */
+.btn-aether.full-width {
+    width: 100%;
+    max-width: 320px;
+    display: block;
+    margin: 0.5rem auto;
+}
+
+.mobile-demo {
+    max-width: 320px;
+    margin: 2rem auto;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border: 2px dashed #ddd;
+}
+
+.mobile-demo::before {
+    content: "Mobile View (320px)";
+    display: block;
+    text-align: center;
+    font-size: 0.75rem;
+    color: #666;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Clickable component indicator */
+.btn-aether {
+    position: relative;
+    cursor: pointer;
+}
+
+.btn-aether::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border: 2px solid transparent;
+    border-radius: inherit;
+    transition: border-color 0.2s;
+    pointer-events: none;
+}
+
+.btn-aether:hover::after {
+    border-color: #4ecdc4;
+}
+
+.design-tokens {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 1rem;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.token-category {
+    margin-bottom: 2rem;
+}
+
+.category-title {
+    color: #4ecdc4;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #4ecdc4;
+    padding-bottom: 0.5rem;
+}
+
+.token-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.token-label {
+    font-weight: 600;
+    color: #333;
+    min-width: 120px;
+}
+
+.token-value {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+    text-align: right;
+}
+
+.token-value code {
+    background: #f8f9fa;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    border: 1px solid #e9ecef;
+}
+
+.color-preview {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    flex-shrink: 0;
+}
+
+.color-preview.gradient {
+    border: 2px solid #ddd;
+}
+
+
+/* Responsive sidebar */
+@media (max-width: 768px) {
+    .design-sidebar {
+        width: 100%;
+        right: -100%;
+    }
+}
+
+
+.design-tokens-container {
+    padding: 1.5rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+}
+
+.token-category {
+    margin-bottom: 2rem;
+}
+
+.category-title {
+    color: #4ecdc4;
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #4ecdc4;
+}
+
+.token-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.token-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 3px solid #4ecdc4;
+}
+
+.token-label {
+    font-weight: 500;
+    color: #333;
+    font-size: 0.875rem;
+}
+
+.token-value {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.token-code {
+    background: #fff;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    border: 1px solid #e1e5e9;
+    font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+    color: #666;
+}
+
+.color-preview {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+.color-preview.gradient {
+    border-radius: 6px;
+}
+
+.no-tokens {
+    padding: 2rem;
+    text-align: center;
+    color: #666;
+}
+
+.no-tokens p {
+    margin: 0;
+    font-style: italic;
+}
+
+

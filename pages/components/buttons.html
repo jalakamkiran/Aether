@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buttons - Aether UI Kit</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/buttons.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <h1 class="logo"><a href="../../index.html">Aether</a></h1>
+            <nav class="breadcrumb">
+                <a href="../components.html">Components</a> / <span>Buttons</span>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="nav-drawer" id="navDrawer">
+        <div class="nav-header">
+            <h2>Aether Navigation</h2>
+            <button class="close-btn" id="closeNav">&times;</button>
+        </div>
+        <ul class="nav-items">
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="../introduction.html">Introduction</a></li>
+            <li><a href="../components.html">Components</a></li>
+            <li><a href="../about.html">About Aether</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Navigation -->
+    <div class="page-nav">
+        <div class="container">
+            <h2>Button Documentation</h2>
+            <div class="nav-links">
+                <a href="#variants">Variants</a>
+                <a href="#sizes">Sizes</a>
+                <a href="#mobile">Mobile</a>
+                <a href="#shapes">Shapes</a>
+                <a href="#usage">Usage</a>
+            </div>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <div class="container">
+            <h1>Buttons</h1>
+            <p>Comprehensive button system with organic design and neumorphic elements</p>
+
+            <!-- Button Variants -->
+            <section id="variants" class="button-section">
+                <h2>Button Variants</h2>
+
+                <div class="variant-group">
+                    <h3>Primary Variants</h3>
+                    <div class="button-showcase">
+                        <div class="buttons-demo">
+                            <button class="btn-aether primary" data-component="primary">Primary</button>
+                            <button class="btn-aether primary loading" data-component="primary-loading">
+                                <span class="spinner"></span>
+                            </button>
+                            <button class="btn-aether primary" disabled data-component="primary-disabled">Disabled</button>
+                        </div>
+                        <div class="code-example">
+                            <h4>HTML</h4>
+                            <pre><code>&lt;button class="btn-aether primary"&gt;Primary&lt;/button&gt;
+&lt;button class="btn-aether primary loading"&gt;
+    &lt;span class="spinner"&gt;&lt;/span&gt;
+&lt;/button&gt;
+&lt;button class="btn-aether primary" disabled&gt;Disabled&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="variant-group">
+                    <h3>Secondary Variants</h3>
+                    <div class="button-showcase">
+                        <div class="buttons-demo">
+                            <button class="btn-aether secondary" data-component="secondary">Secondary</button>
+                            <button class="btn-aether secondary loading" data-component="secondary-loading">
+                                <span class="spinner"></span>
+                            </button>
+                            <button class="btn-aether secondary" disabled data-component="secondary-disabled">Disabled</button>
+                        </div>
+                        <div class="code-example">
+                            <h4>HTML</h4>
+                            <pre><code>&lt;button class="btn-aether secondary"&gt;Secondary&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="variant-group">
+                    <h3>Accent Colors</h3>
+                    <div class="button-showcase">
+                        <div class="buttons-demo">
+                            <button class="btn-aether electric" data-component="electric">Electric</button>
+                            <button class="btn-aether coral" data-component="coral">Coral</button>
+                            <button class="btn-aether lavender" data-component="lavender">Lavender</button>
+                            <button class="btn-aether emerald" data-component="emerald">Emerald</button>
+                        </div>
+                        <div class="code-example">
+                            <h4>HTML</h4>
+                            <pre><code>&lt;button class="btn-aether electric"&gt;Electric&lt;/button&gt;
+&lt;button class="btn-aether coral"&gt;Coral&lt;/button&gt;
+&lt;button class="btn-aether lavender"&gt;Lavender&lt;/button&gt;
+&lt;button class="btn-aether emerald"&gt;Emerald&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="variant-group">
+                    <h3>Outline Variants</h3>
+                    <div class="button-showcase">
+                        <div class="buttons-demo">
+                            <button class="btn-aether outline" data-component="outline">Outline</button>
+                            <button class="btn-aether outline loading" data-component="outline-loading">
+                                <span class="spinner"></span>
+                            </button>
+                            <button class="btn-aether outline" disabled data-component="outline-disabled">Disabled</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="variant-group">
+                    <h3>Ghost Variants</h3>
+                    <div class="button-showcase">
+                        <div class="buttons-demo">
+                            <button class="btn-aether ghost" data-component="ghost">Ghost</button>
+                            <button class="btn-aether ghost sliding" data-component="ghost-sliding">Sliding</button>
+                            <button class="btn-aether ghost" disabled data-component="ghost-disabled">Disabled</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Button Sizes -->
+            <section id="sizes" class="button-section">
+                <h2>Button Sizes</h2>
+                <div class="button-showcase">
+                    <div class="buttons-demo size-demo">
+                        <button class="btn-aether primary xs" data-component="primary-xs">Extra Small</button>
+                        <button class="btn-aether primary sm" data-component="primary-sm">Small</button>
+                        <button class="btn-aether primary md" data-component="primary-md">Medium</button>
+                        <button class="btn-aether primary lg" data-component="primary-lg">Large</button>
+                        <button class="btn-aether primary xl" data-component="primary-xl">Extra Large</button>
+                    </div>
+                    <div class="code-example">
+                        <h4>Size Classes</h4>
+                        <pre><code>&lt;button class="btn-aether primary xs"&gt;Extra Small&lt;/button&gt;
+&lt;button class="btn-aether primary sm"&gt;Small&lt;/button&gt;
+&lt;button class="btn-aether primary md"&gt;Medium&lt;/button&gt;
+&lt;button class="btn-aether primary lg"&gt;Large&lt;/button&gt;
+&lt;button class="btn-aether primary xl"&gt;Extra Large&lt;/button&gt;</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mobile Full-Width Buttons -->
+            <section id="mobile" class="button-section">
+                <h2>Mobile Full-Width Buttons</h2>
+                <div class="button-showcase">
+                    <div class="mobile-demo">
+                        <button class="btn-aether primary lg full-width" data-component="full-width-primary">
+                            Full Width Primary
+                        </button>
+                        <button class="btn-aether secondary lg full-width" data-component="full-width-secondary">
+                            Full Width Secondary
+                        </button>
+                        <button class="btn-aether outline lg full-width" data-component="full-width-outline">
+                            Full Width Outline
+                        </button>
+                    </div>
+                    <div class="code-example">
+                        <h4>HTML</h4>
+                        <pre><code>&lt;button class="btn-aether primary lg full-width"&gt;Full Width Primary&lt;/button&gt;
+&lt;button class="btn-aether secondary lg full-width"&gt;Full Width Secondary&lt;/button&gt;
+&lt;button class="btn-aether outline lg full-width"&gt;Full Width Outline&lt;/button&gt;</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Button Shapes -->
+            <section id="shapes" class="button-section">
+                <h2>Button Shapes</h2>
+                <div class="button-showcase">
+                    <div class="buttons-demo">
+                        <button class="btn-aether primary default" data-component="shape-default">Default</button>
+                        <button class="btn-aether primary pill" data-component="shape-pill">Pill</button>
+                        <button class="btn-aether primary square" data-component="shape-square">Square</button>
+                    </div>
+                    <div class="code-example">
+                        <h4>HTML</h4>
+                        <pre><code>&lt;button class="btn-aether primary default"&gt;Default&lt;/button&gt;
+&lt;button class="btn-aether primary pill"&gt;Pill&lt;/button&gt;
+&lt;button class="btn-aether primary square"&gt;Square&lt;/button&gt;</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Usage Guidelines -->
+            <section id="usage" class="button-section">
+                <h2>Usage Guidelines</h2>
+                <div class="usage-grid">
+                    <div class="usage-card">
+                        <h4>Primary Buttons</h4>
+                        <p>Use for the main action on a page. Limit to one primary button per section.</p>
+                    </div>
+                    <div class="usage-card">
+                        <h4>Secondary Buttons</h4>
+                        <p>Use for secondary actions or when you need multiple buttons in the same area.</p>
+                    </div>
+                    <div class="usage-card">
+                        <h4>Outline Buttons</h4>
+                        <p>Use for less important actions or as alternatives to secondary buttons.</p>
+                    </div>
+                    <div class="usage-card">
+                        <h4>Ghost Buttons</h4>
+                        <p>Use for subtle actions or in areas where you want minimal visual weight.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Design System Sidebar -->
+    <div class="design-sidebar" id="designSidebar">
+        <div class="sidebar-header">
+            <h3>Design Specifications</h3>
+            <button class="close-sidebar" id="closeSidebar">&times;</button>
+        </div>
+        <div class="sidebar-content" id="sidebarContent">
+            <div class="spec-loading">
+                <div class="spinner"></div>
+                <p>Loading specifications...</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/buttons.js"></script>
+</body>
+
+</html>
